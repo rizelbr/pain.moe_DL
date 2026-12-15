@@ -55,7 +55,7 @@ def create_client():
     '''
     Mastodon.create_app(client_name,
                         scopes = ["read"],
-                        api_base_url = 'https://baraag.net',
+                        api_base_url = 'https://pain.moe',
                         to_file = 'client_credentials')
 
 def init_client(client_credentials = "client_credentials", user_credentials = None):
@@ -87,12 +87,12 @@ def init_client(client_credentials = "client_credentials", user_credentials = No
     ''' 
     if user_credentials == None:
         client = Mastodon(client_id = client_credentials,
-                        api_base_url = 'https://baraag.net',
+                        api_base_url = 'https://pain.moe',
                         ratelimit_method='pace'
                         )
     else:
         client = Mastodon(client_id = client_credentials,
-                        api_base_url = 'https://baraag.net',
+                        api_base_url = 'https://pain.moe',
                         ratelimit_method='pace',
                         access_token = user_credentials
                         )
@@ -367,7 +367,7 @@ def get_following(user_id):
     Returns: a list of dictionaries.
 
     """
-    url = "https://baraag.net/api/v1/accounts/"+str(user_id)+"/following"
+    url = "https://pain.moe/api/v1/accounts/"+str(user_id)+"/following"
     
     follow_list = []
     
@@ -1295,7 +1295,7 @@ def search_user_unlogged():
     
         try:
             username = input("Please type in username to search (Ctrl+C to exit): ")
-            base_url = "https://baraag.net/api/v2/search"
+            base_url = "https://pain.moe/api/v2/search"
             search_params = {'q': username, 'type':'accounts'}
             
             results = requests.get(base_url, params=search_params)
