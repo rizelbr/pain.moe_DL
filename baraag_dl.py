@@ -1414,10 +1414,10 @@ def parse_download_list(client, download_list):
 def main():
     try:
         print("------------------------------------------------------")
-        print(Fore.LIGHTCYAN_EX+"Baraag DL version "+str(baraag_dl_version))
+        print(Fore.LIGHTCYAN_EX+"pain.moe DL version "+str(baraag_dl_version))
         print("by rizelbr"+Fore.RESET)
         print()
-        print("Github: "+Fore.LIGHTBLUE_EX+"https://github.com/rizelbr/Baraag_DL"+Fore.RESET)
+        print("Github: "+Fore.LIGHTBLUE_EX+"https://github.com/rizelbr/pain.moe_DL"+Fore.RESET)
         print("------------------------------------------------------")
         print()
         
