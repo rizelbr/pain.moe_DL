@@ -27,7 +27,7 @@ if os.name != "posix":
 # Global variables
 
 baraag_dl_version = "v0.050"
-client_name = "baraag_dl"+baraag_dl_version
+client_name = "baraag_dl_"+baraag_dl_version
 
 # Initial empty client
 
