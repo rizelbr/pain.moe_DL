@@ -14,6 +14,9 @@ Nope! The server does not allow unlogged users to search. Sorry, but I can't do 
 ### Can I use it to download from Pawoo/Misskey/etc. accounts?
 Yes! Just follow the Pawoo/Misskey/etc. account on Baraag, or search for the user directly using the search function!
 
+### Are you making a Windows version?
+Maybe. Let me finish testing and we'll see.
+
 # Installation
 
 ## Linux/MacOS
