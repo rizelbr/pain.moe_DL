@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Baraag DL v0.040 -  A simple Baraag media downloader
+Baraag DL v0.050 -  A simple Baraag media downloader
 """
 
 from mastodon import Mastodon
@@ -26,7 +26,7 @@ if os.name != "posix":
 
 # Global variables
 
-baraag_dl_version = "v0.040"
+baraag_dl_version = "v0.050"
 client_name = "baraag_dl"+baraag_dl_version
 
 # Initial empty client
