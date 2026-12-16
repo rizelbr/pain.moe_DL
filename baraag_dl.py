@@ -116,6 +116,7 @@ def user_login(client, code):
     
     Please see initialize() to see how the authentication flow works currently.   
     """
+
     client.log_in(scopes = ["read"],
                     code = code,
                     to_file = "user_credentials")
@@ -145,8 +146,15 @@ def login_loop(client, code):
             return client
         else:
             print()
-            print(Fore.YELLOW+"Proceeding as unregistered user..."+Fore.RESET)
-            return client
+            print(Fore.RED+"Code provided is invalid or blank!"+Fore.RESET)
+            print()
+            print(Fore.RED+"This instance does not allow unlogged users!"+Fore.RESET)
+            print()
+            print(Fore.YELLOW+"Clearing client credentials..."+Fore.RESET)
+            os.remove('client_credentials')
+            print()
+            print(Fore.YELLOW+"Exiting..."+Fore.RESET)
+            sys.exit()
            
     except MastodonIllegalArgumentError as exc:
         #logging.exception(str(exc))
@@ -1264,7 +1272,9 @@ def search_user_unlogged():
     This is made to allow unauthenticated users to search and download.             
              
     Returns a dictionary with the info of the user from which media should be
-    downloaded, in the format {account_name (str): {'account':(str),'id':(int)}.         
+    downloaded, in the format {account_name (str): {'account':(str),'id':(int)}.
+
+    Deprecated as of 0.05 as some instances do not allow unlogged users to search
     """
     results = []
     while not results:
