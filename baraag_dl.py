@@ -239,8 +239,8 @@ def oauth_exec(client):
     print()
     print(oauth_link)
     print()
-    code = input("After authorizing Baraag DL, please paste the code generated"\
-                 " here. Leave BLANK to proceed as an unregistered user:")
+    code = input("After authorizing pain.moe_DL, please paste the code generated"\
+                 " here.")
         
     return code
 
