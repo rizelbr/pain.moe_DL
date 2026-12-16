@@ -350,16 +350,18 @@ def initialize():
         print(Fore.YELLOW+"Interrupted by user. Exiting..."+Fore.RESET)
         sys.exit()
         
-def get_following(user_id):
+def get_following(client, user_id):
     """
     Returns a list of dictionaries containing all users a user with the
     provided ID follows.
     
-    Unlike most functions, this queries the API directly instead of going
-    through the client generated and managed by Mastodon.py.
+    As of Baraag DL 0.50 this now uses the Mastodon client to comply with
+    instances that don't allow direct API querying
 
-    It takes 1 argument: 
-        
+    It takes 2 arguments:
+
+    client = the Mastodon client created by initialization
+
     user_id = user ID on Baraag (int); mainly derived from logged in user,
               but may be obtained from search_user().
               REQUIRED
@@ -367,37 +369,11 @@ def get_following(user_id):
     Returns: a list of dictionaries.
 
     """
-    url = "https://pain.moe/api/v1/accounts/"+str(user_id)+"/following"
-    
-    follow_list = []
-    
-    try:
-        req_response = requests.get(url)
-    except Exception as exc:
-        logging.exception(str(exc))
-        print()
-        print(Fore.RED+"HTTP request failed. Please check error logs."+Fore.RESET)
-        sys.exit()
-        
-    if not req_response:
-        print()
-        print(Fore.RED+"HTTP request returned an empty list."+Fore.RESET)
-        print()
-        print(Fore.YELLOW+"Please check if user exists and Baraag is up, and try again later."+Fore.RESET)
-        print()
-        print("Exiting...")
-        sys.exit()
-    
-    else:       
-        while 'next' in req_response.links.keys():
-            follow_list.extend(req_response.json())
-            url = req_response.links["next"]["url"]
-            req_response = requests.get(url)
-            
-        else:
-            follow_list.extend(req_response.json())         
-        
-        return follow_list
+
+    follow_list = client.account_following(user_id)
+    follow_list_expanded = client.fetch_remaining(follow_list)
+
+    return follow_list_expanded
 
 def parse_following(follow_list):
     """
@@ -441,7 +417,7 @@ def get_owner_info(client):
         mastodon_error_handler(exc)    
     
     owner_id = owner_info['id']
-    following_info = get_following(owner_id)
+    following_info = get_following(client, owner_id)
     following_info = parse_following(following_info)
     
     return {'id': owner_id, 'following': following_info}
