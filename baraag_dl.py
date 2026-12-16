@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Baraag DL v0.050 -  A simple Baraag media downloader
+pain.moe DL v0.050 -  A simple pain.moe media downloader
 """
 
 from mastodon import Mastodon
@@ -254,7 +254,7 @@ def cold_init():
     Returns: a Mastodon object client
 
     """
-    print("Registering Baraag client...")
+    print("Registering pain.moe client...")
     try: 
         create_client()
         client = init_client("client_credentials")
@@ -1508,7 +1508,7 @@ def main():
         
         if os.path.isfile(logfile):
             print(Fore.YELLOW+"There were errors during the execution "\
-                  "of Baraag DL. Please check logs for details."+Fore.RESET)
+                  "of pain.moe DL. Please check logs for details."+Fore.RESET)
         else:
             pass
         
