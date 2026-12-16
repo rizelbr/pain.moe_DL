@@ -1,6 +1,6 @@
 # pain.moe DL
 
-A simple pain.moe media downloader, originally made to be a simple way of downloading all images/videos in posts made by accounts on Baraag.
+A simple pain.moe media downloader, originally made to be a simple way of downloading all images/videos in posts made by accounts on pain.moe.
 
 Inspired by [PixivUtil](https://github.com/Nandaka/PixivUtil2) and [FantiaDL](https://github.com/bitbybyte/fantiadl).
 
@@ -12,7 +12,7 @@ Many thanks to the folks at [Mastodon.py](https://github.com/halcy/Mastodon.py) 
 Nope! The server does not allow unlogged users to search. Sorry, but I can't do anything about that.
 
 ### Can I use it to download from Pawoo/Misskey/etc. accounts?
-Yes! Just follow the Pawoo/Misskey/etc. account on Baraag, or search for the user directly using the search function!
+Yes! Just follow the Pawoo/Misskey/etc. account on pain.moe, or search for the user directly using the search function!
 
 ### Are you making a Windows version?
 Maybe. Let me finish testing and we'll see.
@@ -151,7 +151,7 @@ file_size_limit = 50.0
 ### First run
 - pain.moe_DL will generate a `config.ini` file with the default recommended values.
 - pain.moe_DL will generate an empty `download_list` file that users can use to specify accounts to download from.
-- pain.moe_DL will register a client with the Mastodon API used by Baraag.
+- pain.moe_DL will register a client with the Mastodon API used by pain.moe.
 - This will generate a persistent authentication token, ```client_credentials``` in the same folder baraag_dl.py is run from.
 - You will be given a URL to visit and authenticate pain.moe_DL with your account credentials (This is now mandatory for Mastodon, but I've deliberately made pain.moe_DL only request read access).
 - pain.moe will give you a code which you must input into pain.moe_DL for login.
