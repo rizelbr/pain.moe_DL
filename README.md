@@ -15,7 +15,7 @@ Nope! The server does not allow unlogged users to search. Sorry, but I can't do 
 Yes! Just follow the Pawoo/Misskey/etc. account on pain.moe, or search for the user directly using the search function!
 
 ### Are you making a Windows version?
-Maybe. Let me finish testing and we'll see.
+Maybe. Let me finish testing and we'll see. In the meantime, use the procedure listed below.
 
 # Installation
 
