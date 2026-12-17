@@ -71,8 +71,8 @@ requests
 
 - Use Anaconda/miniconda/miniforge to create an environment, install the required packages, and run ```baraag_dl.py``` from within the environment.
 
-## Windows (DEPRECATED)
-### Recommended
+## Windows 
+### Recommended (DEPRECATED)
 - Download the [prepackaged binaries](https://github.com/rizelbr/pain.moe_DL/releases).
 - Run pain.moe_DL by double-clicking the executable file.
 
